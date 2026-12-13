@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwater Object Detection · URIS Project</title>
+<style>
+  :root { --deep:#04324a; --sea:#0a7aa0; --foam:#e8f7fa; --sand:#fff8ec; --ink:#123; --muted:#4d6b78; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Trebuchet MS", "Segoe UI", Verdana, sans-serif; color:var(--ink); background:var(--foam); line-height:1.6; }
+  nav { position:absolute; top:18px; left:24px; z-index:2; }
+  nav a { color:#cfeef6; text-decoration:none; font-size:14px; }
+  .hero { position:relative; background:linear-gradient(180deg,#012233 0%,#04506e 55%,#0a8fb3 100%); color:#fff; padding:90px 24px 120px; text-align:center; overflow:hidden; }
+  .hero::after { content:""; position:absolute; left:-5%; right:-5%; bottom:-40px; height:90px; background:var(--foam); border-radius:50% 50% 0 0; }
+  .bubble { position:absolute; border-radius:50%; border:2px solid rgba(255,255,255,.25); }
+  .pill { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:6px 16px; font-size:13px; letter-spacing:.08em; }
+  .hero h1 { font-size:clamp(28px,5vw,44px); margin:18px auto 10px; max-width:820px; line-height:1.2; }
+  .hero .tagline { font-size:19px; max-width:640px; margin:0 auto; color:#d6f3fa; }
+  .hero .who { margin-top:20px; font-size:14px; color:#a9dcea; }
+  main { max-width:980px; margin:0 auto; padding:10px 24px 40px; }
+  .card { background:#fff; border-radius:22px; padding:28px; margin:26px 0; box-shadow:0 6px 24px rgba(4,50,74,.08); }
+  .card h2 { margin:0 0 14px; color:var(--deep); font-size:24px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:16px; }
+  .step { flex:1 1 170px; background:var(--foam); border-radius:16px; padding:16px; text-align:center; }
+  .step b { display:block; color:var(--deep); }
+  .step small { color:var(--muted); }
+  .step.us { background:#ffe9b8; }
+  .arrow { align-self:center; color:var(--sea); font-size:24px; }
+  ul.dots { padding-left:20px; margin:0; } ul.dots li { margin:6px 0; }
+  .nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .num { background:linear-gradient(160deg,#0a7aa0,#04506e); color:#fff; border-radius:18px; padding:22px; }
+  .num b { font-size:42px; display:block; line-height:1.1; }
+  .note { margin-top:16px; color:var(--muted); font-style:italic; }
+  table { width:100%; border-collapse:separate; border-spacing:0; font-size:15px; }
+  th, td { padding:11px 12px; text-align:left; border-bottom:1px solid #dcebef; vertical-align:top; }
+  th { background:var(--foam); color:var(--deep); }
+  tr.total td { font-weight:700; background:var(--sand); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:700px){ .cols { grid-template-columns:1fr; } }
+  .good, .short { border-radius:18px; padding:20px; }
+  .good { background:#e3f6ea; } .short { background:#fdecea; }
+  .good h3 { color:#1f6b3a; margin-top:0; } .short h3 { color:#a33a2b; margin-top:0; }
+  .reasons { counter-reset:r; list-style:none; padding:0; margin:0; }
+  .reasons li { counter-increment:r; position:relative; padding:14px 14px 14px 62px; margin:10px 0; background:var(--foam); border-radius:16px; }
+  .reasons li::before { content:counter(r); position:absolute; left:16px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--sea); color:#fff; text-align:center; line-height:32px; font-weight:700; }
+  .punch { font-size:18px; font-weight:700; color:var(--deep); margin-top:14px; }
+  .ask { background:var(--deep); color:#fff; }
+  .ask h2 { color:#fff; }
+  .ask .reasons li { background:rgba(255,255,255,.1); }
+  .ask .reasons li::before { background:#ffd27a; color:var(--deep); }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:20px 24px 50px; }
+</style>
+</head>
+<body>
+<nav><a href="../">← Both projects</a></nav>
+<section class="hero">
+  <span class="bubble" style="width:60px;height:60px;left:8%;top:30%"></span>
+  <span class="bubble" style="width:24px;height:24px;left:16%;top:60%"></span>
+  <span class="bubble" style="width:40px;height:40px;right:12%;top:22%"></span>
+  <span class="bubble" style="width:16px;height:16px;right:20%;top:55%"></span>
+  <span class="pill">URIS · STUDENT RESEARCH PROJECT</span>
+  <h1>Lightweight Feature Refiner for Underwater Object Detection</h1>
+  <p class="tagline">Helping AI see better in murky water, without making the model bigger.</p>
+  <p class="who">Niu Zhaoran (Benjamin) · BDSIS, The Hong Kong Polytechnic University · December 2026</p>
+</section>
+
+<main>
+  <div class="card">
+    <h2>The project in one picture</h2>
+    <ul class="dots">
+      <li>Underwater photos are blurred and low-contrast.</li>
+      <li>Small objects are easy for the detector to miss.</li>
+      <li>Our idea: a small feature refiner.</li>
+      <li>Result: fewer missed objects, no bigger model.</li>
+    </ul>
+    <div class="flow">
+      <div class="step"><b>Underwater image</b><small>blurred · dark · low contrast</small></div>
+      <div class="arrow">→</div>
+      <div class="step us"><b>Feature refiner</b><small>our contribution</small></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Standard detector</b><small>unchanged</small></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Fewer missed objects</b><small>same model size</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What this takes to run</h2>
+    <div class="nums">
+      <div class="num"><b>24</b>epochs in one full training run</div>
+      <div class="num"><b>40–60</b>full training runs planned over two years</div>
+      <div class="num"><b>2–4</b>GPU cards in parallel during experiment campaigns</div>
+    </div>
+    <p class="note">One run takes several hours of GPU time. The real workload is repeating experiments, not one big calculation.</p>
+  </div>
+
+  <div class="card">
+    <h2>What our work needs</h2>
+    <table>
+      <tr><th>Resource</th><th>What we need</th></tr>
+      <tr><td>GPU memory</td><td>One card with 16–32 GB</td></tr>
+      <tr><td>Storage</td><td>300–500 GB (checkpoints dominate)</td></tr>
+      <tr><td>Parallel runs</td><td>2–4 cards during experiment campaigns</td></tr>
+      <tr><td>Job length</td><td>12–24 hours per training run</td></tr>
+      <tr><td>Software</td><td>Ability to install our own environment</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Where the storage goes</h2>
+    <table>
+      <tr><th>Item</th><th>Size</th><th>Notes</th></tr>
+      <tr><td>URPC2020 + DFUI datasets</td><td>3.4 GB</td><td>Measured (17,111 files)</td></tr>
+      <tr><td>Cityscapes + Foggy + Rainy</td><td>~18 GB</td><td>For the fog and rain experiments (images, labels, synthetic images)</td></tr>
+      <tr><td>Future datasets (RUOD, Brackish, etc.)</td><td>20–50 GB</td><td>Generalisation experiments; optional but likely</td></tr>
+      <tr><td>Software environment + code</td><td>10–15 GB</td><td>PyTorch, MMCV, MMDetection, Python</td></tr>
+      <tr><td>Two official pre-trained models</td><td>~0.6 GB</td><td>Starting points for training</td></tr>
+      <tr><td><b>Checkpoints (the largest part)</b></td><td><b>90–180 GB</b></td><td>Saved model states from each training run</td></tr>
+      <tr><td>Logs, results, intermediate maps, data subsets</td><td>20–50 GB</td><td></td></tr>
+      <tr><td>Temporary space for unpacking Cityscapes</td><td>~11 GB</td><td>Can be deleted after unpacking</td></tr>
+      <tr><td>ONNX / TensorRT export</td><td>3–5 GB</td><td>Deployment testing stage</td></tr>
+      <tr><td>Final models + result backups</td><td>20–50 GB</td><td></td></tr>
+      <tr class="total"><td>Total</td><td>~160–320 GB</td><td>500 GB = working set + 1.5–2× margin</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>What the Student HPC platform offers</h2>
+    <div class="cols">
+      <div class="good"><h3>Good fit</h3>
+        <ul class="dots">
+          <li>RTX 5090 GPU with 32 GB memory</li>
+          <li>Free of charge for all students</li>
+          <li>Slurm, Jupyter and TensorBoard ready</li>
+          <li>Jobs of up to 24–120 hours</li>
+          <li>Over 700 CPU cores for data preparation</li>
+        </ul></div>
+      <div class="short"><h3>Short of the need</h3>
+        <ul class="dots">
+          <li>70 GB disk quota</li>
+          <li>One GPU job at a time</li>
+          <li>6 CPU cores per job</li>
+          <li>Only 4 × RTX 5090 for the whole university</li>
+          <li>Queue time is never guaranteed</li>
+        </ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Why it is still not enough</h2>
+    <ol class="reasons">
+      <li><b>Storage.</b> 70 GB available. Checkpoints alone need 90–120 GB.</li>
+      <li><b>Parallel work.</b> One job at a time. Campaigns need 2–4 cards, and even a 2-card job gets only 6 CPU cores.</li>
+      <li><b>Predictability.</b> 4 × RTX 5090 for the whole university. Queue times before a deadline are unknown.</li>
+    </ol>
+    <p class="punch">The GPU is sufficient. The surrounding resources are not.</p>
+    <p class="note">Also: using the newest GPU requires adapting our code first, which takes about 3–4 weeks.</p>
+  </div>
+
+  <div class="card ask">
+    <h2>What we are asking for</h2>
+    <ol class="reasons">
+      <li><b>500 GB of storage.</b> Enough for datasets, environments and checkpoint history.</li>
+      <li><b>A 2-card window for 2–4 weeks.</b> During the 2027 experiment campaign, when runs are compared side by side.</li>
+      <li><b>A small buffer budget (optional).</b> Short-term cloud or departmental GPU time for deadline weeks.</li>
+    </ol>
+    <p style="margin-top:16px;color:#cfeef6">If none of this is possible, the project can still be completed, but roughly one to two months slower.</p>
+  </div>
+</main>
+<footer>URIS Project · Computing Support Brief · Niu Zhaoran (Benjamin), BDSIS, PolyU</footer>
+</body>
+</html>

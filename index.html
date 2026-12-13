@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Student Research Projects · BDSIS, PolyU</title>
+<style>
+  :root { --ink:#1c1c1c; --muted:#666; --line:#e4e1da; --bg:#faf8f4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  header { max-width:960px; margin:0 auto; padding:72px 24px 24px; }
+  .kicker { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#a51c30; font-weight:600; }
+  h1 { font-size:clamp(30px,5vw,46px); line-height:1.15; margin:12px 0 16px; font-weight:700; }
+  .lead { font-size:19px; color:#333; max-width:720px; }
+  .grid { max-width:960px; margin:24px auto; padding:0 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  a.card { display:block; text-decoration:none; color:inherit; border-radius:16px; overflow:hidden; background:#fff; border:1px solid var(--line); transition:transform .2s ease, box-shadow .2s ease; }
+  a.card:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(0,0,0,.08); }
+  .band { height:150px; display:flex; align-items:flex-end; padding:20px; color:#fff; font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  .b1 { background:linear-gradient(135deg,#14121f,#3b2f63 60%,#c49a3a); }
+  .b2 { background:linear-gradient(160deg,#03263a,#0a5c7a 55%,#3fb6c9); }
+  .body { padding:22px 22px 26px; }
+  .body h2 { margin:0 0 6px; font-size:22px; line-height:1.3; }
+  .who { color:var(--muted); font-size:14px; margin-bottom:12px; }
+  .body p { margin:0 0 14px; }
+  .go { font-weight:600; color:#a51c30; }
+  section.common { max-width:960px; margin:40px auto; padding:0 24px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px; }
+  .box h3 { margin-top:0; font-size:20px; }
+  .box ul { padding-left:20px; margin:0; }
+  .box li { margin:6px 0; }
+  footer { max-width:960px; margin:0 auto; padding:24px 24px 60px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">BDSIS · The Hong Kong Polytechnic University</div>
+  <h1>Two undergraduate AI research projects, one shared bottleneck: computing power</h1>
+  <p class="lead">Two students in our department are each running an independent AI research project. Their topics are very different, but both have hit the same limit: the student computing platform is not big enough for the experiments their projects need. Click either project to see what it is about and what it needs.</p>
+</header>
+
+<div class="grid">
+  <a class="card" href="ai-training/">
+    <div class="band b1">Project 1 · How AI models learn</div>
+    <div class="body">
+      <h2>How Much, Not What: Checking a Popular Way of Looking Inside AI Models</h2>
+      <div class="who">CAI Enguang (Samuel) · Target: ICML 2027 (paper due 22 Jan 2027)</div>
+      <p>Researchers use a "microscope" tool to compare two ways of training AI models. We test whether that microscope is actually telling us what people think it is.</p>
+      <span class="go">See this project →</span>
+    </div>
+  </a>
+  <a class="card" href="underwater/">
+    <div class="band b2">Project 2 · AI vision under water</div>
+    <div class="body">
+      <h2>Lightweight Feature Refiner for Underwater Object Detection</h2>
+      <div class="who">NIU Zhaoran (Benjamin) · URIS student research project</div>
+      <p>Helping AI see better in murky water, so it misses fewer objects, without making the model bigger.</p>
+      <span class="go">See this project →</span>
+    </div>
+  </a>
+</div>
+
+<section class="common">
+  <div class="box">
+    <h3>What both projects have in common</h3>
+    <ul>
+      <li>Both are run by undergraduates, both rely on many repeated training runs on graphics cards (GPUs), and both have already started experiments on the university's Student HPC platform.</li>
+      <li>The Student HPC platform is free and helpful, but it has <b>4 GPUs for the whole university</b>, a <b>70 GB storage limit</b> per student, <b>at most 6 CPU cores</b> per job, and no guaranteed queue time.</li>
+      <li>Access to a larger GPU such as an <b>NVIDIA A100</b> (with more memory per card) and more storage would let both projects finish on time.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Prepared December 2026 for a discussion on research computing support. Each project page is written by and for that project's student.</footer>
+</body>
+</html>
