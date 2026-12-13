@@ -52,7 +52,7 @@ footer{padding:24px 36px 40px;font-size:13px;color:#6f685d;border-top:1px solid 
 
 <div class="intro">
   <h1>Two undergraduates, two AI projects, <i>one shared bottleneck.</i></h1>
-  <p>Two students in our department are each running their own AI research project. The topics could hardly be more different. Both have hit the same wall: not enough computing power on campus.</p>
+  <p>Two students in our department are each running their own AI research project. The topics could hardly be more different. Both have looked at the computing available on campus and found it falls short of what their experiments need.</p>
 </div>
 
 <div class="split">
@@ -91,15 +91,16 @@ footer{padding:24px 36px 40px;font-size:13px;color:#6f685d;border-top:1px solid 
 
 <div class="shared">
   <div>
-    <h3>What both projects have run into</h3>
-    <p>Both projects train AI models many times over on graphics cards (GPUs), and both are already using the university's free Student HPC platform. It has been genuinely useful, but it was built to give many students a little computing, not to carry a research project to a deadline.</p>
-    <p>A larger GPU such as an NVIDIA A100, and more storage, would let both projects finish on time.</p>
+    <h3>Where the student platform falls short</h3>
+    <p>Both projects train AI models on graphics cards (GPUs). Project 1 already runs its experiments on the university's free Student HPC platform. Project 2 has reviewed what the platform offers and planned its experiments around it.</p>
+    <p>The limits differ by project. For Project 1, the question is whether one 32 GB card has enough memory to train a larger model. For Project 2, the card is enough; storage and running several jobs side by side are not.</p>
+    <p>Project 1 is asking for a short pilot on one A100. Project 2 is asking for more storage and a two-card window. Each project page has the details.</p>
   </div>
   <div class="facts">
-    <div><b>4</b><span>student GPUs for the whole university</span></div>
-    <div><b>70 GB</b><span>storage per student; both projects need several times that</span></div>
-    <div><b>6</b><span>CPU cores at most per job</span></div>
-    <div><b>32 GB</b><span>memory per GPU; too small to train the AI models Project 1 needs</span></div>
+    <div><b>4</b><span>RTX 5090 GPUs on the Student HPC platform, shared by the whole university</span></div>
+    <div><b>70 GB</b><span>storage quota per student; Project 2 plans for 300–500 GB</span></div>
+    <div><b>6</b><span>CPU cores per job, even when a job uses two GPUs</span></div>
+    <div><b>32 GB</b><span>memory per GPU; Project 1&rsquo;s next model needs an estimated 24.6 GB before any working space</span></div>
   </div>
 </div>
 <footer>Prepared for a conversation about research computing support. Each project page is written for that student's own project.</footer>
