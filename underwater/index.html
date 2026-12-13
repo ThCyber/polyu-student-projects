@@ -3,170 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Underwater Object Detection · URIS Project</title>
+<title>Seeing clearly underwater — URIS project, Niu Zhaoran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --deep:#04324a; --sea:#0a7aa0; --foam:#e8f7fa; --sand:#fff8ec; --ink:#123; --muted:#4d6b78; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Trebuchet MS", "Segoe UI", Verdana, sans-serif; color:var(--ink); background:var(--foam); line-height:1.6; }
-  nav { position:absolute; top:18px; left:24px; z-index:2; }
-  nav a { color:#cfeef6; text-decoration:none; font-size:14px; }
-  .hero { position:relative; background:linear-gradient(180deg,#012233 0%,#04506e 55%,#0a8fb3 100%); color:#fff; padding:90px 24px 120px; text-align:center; overflow:hidden; }
-  .hero::after { content:""; position:absolute; left:-5%; right:-5%; bottom:-40px; height:90px; background:var(--foam); border-radius:50% 50% 0 0; }
-  .bubble { position:absolute; border-radius:50%; border:2px solid rgba(255,255,255,.25); }
-  .pill { display:inline-block; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:6px 16px; font-size:13px; letter-spacing:.08em; }
-  .hero h1 { font-size:clamp(28px,5vw,44px); margin:18px auto 10px; max-width:820px; line-height:1.2; }
-  .hero .tagline { font-size:19px; max-width:640px; margin:0 auto; color:#d6f3fa; }
-  .hero .who { margin-top:20px; font-size:14px; color:#a9dcea; }
-  main { max-width:980px; margin:0 auto; padding:10px 24px 40px; }
-  .card { background:#fff; border-radius:22px; padding:28px; margin:26px 0; box-shadow:0 6px 24px rgba(4,50,74,.08); }
-  .card h2 { margin:0 0 14px; color:var(--deep); font-size:24px; }
-  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:16px; }
-  .step { flex:1 1 170px; background:var(--foam); border-radius:16px; padding:16px; text-align:center; }
-  .step b { display:block; color:var(--deep); }
-  .step small { color:var(--muted); }
-  .step.us { background:#ffe9b8; }
-  .arrow { align-self:center; color:var(--sea); font-size:24px; }
-  ul.dots { padding-left:20px; margin:0; } ul.dots li { margin:6px 0; }
-  .nums { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-  .num { background:linear-gradient(160deg,#0a7aa0,#04506e); color:#fff; border-radius:18px; padding:22px; }
-  .num b { font-size:42px; display:block; line-height:1.1; }
-  .note { margin-top:16px; color:var(--muted); font-style:italic; }
-  table { width:100%; border-collapse:separate; border-spacing:0; font-size:15px; }
-  th, td { padding:11px 12px; text-align:left; border-bottom:1px solid #dcebef; vertical-align:top; }
-  th { background:var(--foam); color:var(--deep); }
-  tr.total td { font-weight:700; background:var(--sand); }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  @media (max-width:700px){ .cols { grid-template-columns:1fr; } }
-  .good, .short { border-radius:18px; padding:20px; }
-  .good { background:#e3f6ea; } .short { background:#fdecea; }
-  .good h3 { color:#1f6b3a; margin-top:0; } .short h3 { color:#a33a2b; margin-top:0; }
-  .reasons { counter-reset:r; list-style:none; padding:0; margin:0; }
-  .reasons li { counter-increment:r; position:relative; padding:14px 14px 14px 62px; margin:10px 0; background:var(--foam); border-radius:16px; }
-  .reasons li::before { content:counter(r); position:absolute; left:16px; top:12px; width:32px; height:32px; border-radius:50%; background:var(--sea); color:#fff; text-align:center; line-height:32px; font-weight:700; }
-  .punch { font-size:18px; font-weight:700; color:var(--deep); margin-top:14px; }
-  .ask { background:var(--deep); color:#fff; }
-  .ask h2 { color:#fff; }
-  .ask .reasons li { background:rgba(255,255,255,.1); }
-  .ask .reasons li::before { background:#ffd27a; color:var(--deep); }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:20px 24px 50px; }
+:root{--abyss:#04141d;--deep:#072433;--mid:#0d3a4f;--teal:#3fd1c7;--sand:#f2c86b;--coral:#ff7a59;--fog:#9fb8c2;--white:#eaf6f8}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--abyss);color:var(--white);font:17px/1.6 "Space Grotesk",system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+svg text{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.back{position:absolute;top:22px;left:32px;z-index:3;font-size:13px;color:var(--fog);text-decoration:none}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;z-index:2;padding:0 32px 64px;max-width:1100px}
+.tag{font-size:12px;letter-spacing:.2em;color:var(--teal)}
+h1{font-size:clamp(40px,7vw,86px);line-height:.98;letter-spacing:-.03em;font-weight:600;margin:14px 0 18px;max-width:900px}
+.hero p{font-size:21px;color:#c5dde3;max-width:560px;margin:0}
+.who{margin-top:20px;font-size:13px;color:var(--fog)}
+section{padding:96px 32px;max-width:1100px;margin:0 auto}
+.label{font-size:12px;letter-spacing:.2em;color:var(--teal);margin-bottom:16px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0 0 22px;max-width:760px}
+.lead{font-size:19px;color:#c5dde3;max-width:680px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.compare figure{margin:0;background:var(--deep);border-radius:6px;overflow:hidden}
+.compare svg{display:block;width:100%;height:auto}
+.compare figcaption{padding:14px 18px;font-size:14px;color:var(--fog);display:flex;justify-content:space-between}
+.compare figcaption b{color:var(--white);font-weight:500}
+.note{font-size:12px;color:#6f8b96;margin-top:12px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border-top:1px solid #1d4a5e}
+.pipe div{padding:18px 18px 0 0;position:relative}
+.pipe div::after{content:"→";position:absolute;right:16px;top:16px;color:#2f6b80}
+.pipe div:last-child::after{content:""}
+.pipe b{display:block;font-weight:600;font-size:18px}
+.pipe span{font-size:14px;color:var(--fog)}
+.pipe .ours b{color:var(--sand)}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px}
+.big div{border-left:1px solid #1d4a5e;padding:4px 24px 0}
+.big b{display:block;font-size:76px;font-weight:600;line-height:1;letter-spacing:-.04em;color:var(--teal)}
+.big span{color:var(--fog);font-size:15px}
+.band{background:var(--deep)}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+td{padding:14px 0;border-bottom:1px solid #1d4a5e;vertical-align:top}
+td:first-child{color:var(--fog);width:34%}
+.bars svg{width:100%;height:auto;display:block;margin-top:30px}
+details{margin-top:28px;border-top:1px solid #1d4a5e;padding-top:14px}
+summary{cursor:pointer;color:var(--teal);font-size:14px}
+details table td:first-child{width:46%}
+details td{font-size:14px;padding:9px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:34px;border-top:1px solid #1d4a5e}
+.two>div{padding:22px 26px 0 0}
+.two>div+div{padding-left:26px;border-left:1px solid #1d4a5e}
+.two h3{margin:0 0 12px;font-size:15px;letter-spacing:.14em;font-weight:500}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{padding:7px 0;border-bottom:1px dashed #1d4a5e}
+.ok h3{color:var(--teal)} .no h3{color:var(--coral)}
+.gpus{display:flex;gap:10px;margin:36px 0 10px;align-items:center;flex-wrap:wrap}
+.gpu{width:54px;height:34px;border:2px solid var(--coral);border-radius:4px;position:relative}
+.gpu::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:12px;border-radius:2px;background:var(--coral);opacity:.35}
+.why{counter-reset:w;list-style:none;padding:0;margin:30px 0 0}
+.why li{counter-increment:w;display:grid;grid-template-columns:64px 1fr;padding:22px 0;border-top:1px solid #1d4a5e}
+.why li::before{content:counter(w,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;color:var(--coral);font-size:15px;padding-top:4px}
+.why b{font-size:22px;font-weight:600;display:block}
+.why span{color:#c5dde3}
+.punch{font-size:clamp(26px,3.4vw,38px);line-height:1.2;font-weight:600;margin:50px 0 10px;letter-spacing:-.02em}
+.punch em{font-style:normal;color:var(--sand)}
+.ask{background:var(--sand);color:#1a1405}
+.ask .label{color:#7a5a12}
+.ask .why li{border-top-color:#d8ad4f}
+.ask .why li::before{color:#7a5a12}
+.ask .why span{color:#3d3112}
+.ask .fine{margin-top:30px;font-size:16px;color:#5a4a1e}
+footer{padding:30px 32px 50px;color:#6f8b96;font-size:13px;max-width:1100px;margin:0 auto}
+@media(max-width:760px){.compare,.two,.big,.pipe{grid-template-columns:1fr}.two>div+div{border-left:0;padding-left:0}.big div{border-left:0;padding:16px 0}}
 </style>
 </head>
 <body>
-<nav><a href="../">← Both projects</a></nav>
-<section class="hero">
-  <span class="bubble" style="width:60px;height:60px;left:8%;top:30%"></span>
-  <span class="bubble" style="width:24px;height:24px;left:16%;top:60%"></span>
-  <span class="bubble" style="width:40px;height:40px;right:12%;top:22%"></span>
-  <span class="bubble" style="width:16px;height:16px;right:20%;top:55%"></span>
-  <span class="pill">URIS · STUDENT RESEARCH PROJECT</span>
-  <h1>Lightweight Feature Refiner for Underwater Object Detection</h1>
-  <p class="tagline">Helping AI see better in murky water, without making the model bigger.</p>
-  <p class="who">Niu Zhaoran (Benjamin) · BDSIS, The Hong Kong Polytechnic University · December 2026</p>
+<a class="back mono" href="../">← Student research at BDSIS, PolyU</a>
+
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5068"/><stop offset=".55" stop-color="#082c3d"/><stop offset="1" stop-color="#04141d"/></linearGradient>
+      <radialGradient id="ray" cx=".62" cy="-.1" r=".9"><stop offset="0" stop-color="#7fe0e0" stop-opacity=".35"/><stop offset="1" stop-color="#7fe0e0" stop-opacity="0"/></radialGradient>
+      <filter id="blur"><feGaussianBlur stdDeviation="2.2"/></filter>
+    </defs>
+    <rect width="1440" height="900" fill="url(#water)"/>
+    <rect width="1440" height="900" fill="url(#ray)"/>
+    <g opacity=".08" fill="#bff"><polygon points="820,0 900,0 700,900 560,900"/><polygon points="1000,0 1040,0 960,900 880,900"/><polygon points="640,0 680,0 420,900 360,900"/></g>
+    <path d="M0 760 C 240 720 420 790 700 760 S 1180 720 1440 770 L1440 900 L0 900Z" fill="#0a2230"/>
+    <g filter="url(#blur)" opacity=".85">
+      <!-- starfish -->
+      <path d="M1040 700 l14 34 36 2 -28 22 10 35 -32 -20 -30 20 10 -35 -28 -22 36 -2z" fill="#d9774f"/>
+      <!-- urchin -->
+      <g transform="translate(1210 735)" stroke="#2a1b36" stroke-width="3"><circle r="24" fill="#3a2648"/><path d="M0 -42V42M-42 0H42M-30 -30L30 30M30 -30L-30 30M-15 -40L15 40M15 -40L-15 40M-40 -15L40 15M40 -15L-40 15"/></g>
+      <!-- scallop -->
+      <path d="M880 780 q 40 -60 80 0 z" fill="#c9a878"/>
+      <!-- holothurian -->
+      <ellipse cx="1310" cy="640" rx="46" ry="13" fill="#3b4a2c" transform="rotate(-12 1310 640)"/>
+      <!-- fish -->
+      <g fill="#5d8fa0" opacity=".6"><path d="M300 300 q40 -22 80 0 q-40 22 -80 0z M300 300 l-18 -12 v24z"/><path d="M420 360 q30 -16 60 0 q-30 16 -60 0z M420 360 l-14 -9 v18z"/></g>
+    </g>
+    <g fill="none" stroke-width="2.5" font-size="15">
+      <rect x="990" y="680" width="104" height="110" stroke="#3fd1c7"/><rect x="990" y="658" width="122" height="22" fill="#3fd1c7" stroke="none"/><text x="996" y="674" fill="#04141d" stroke="none">starfish 0.93</text>
+      <rect x="1160" y="688" width="100" height="96" stroke="#3fd1c7"/><rect x="1160" y="666" width="112" height="22" fill="#3fd1c7" stroke="none"/><text x="1166" y="682" fill="#04141d" stroke="none">echinus 0.88</text>
+      <rect x="866" y="740" width="108" height="50" stroke="#3fd1c7"/><rect x="866" y="718" width="112" height="22" fill="#3fd1c7" stroke="none"/><text x="872" y="734" fill="#04141d" stroke="none">scallop 0.71</text>
+      <rect x="1252" y="610" width="116" height="60" stroke="#ff7a59" stroke-dasharray="7 6"/><text x="1254" y="600" fill="#ff7a59" stroke="none">missed: holothurian</text>
+    </g>
+    <g fill="#bfe" opacity=".3"><circle cx="1120" cy="420" r="5"/><circle cx="1134" cy="380" r="3"/><circle cx="1126" cy="340" r="4"/><circle cx="1300" cy="300" r="3"/><circle cx="1310" cy="260" r="5"/></g>
+  </svg>
+  <div class="txt">
+    <div class="tag mono">URIS · STUDENT RESEARCH PROJECT · DECEMBER 2026</div>
+    <h1>Helping AI see better in murky water.</h1>
+    <p>A lightweight feature refiner for underwater object detection: fewer missed objects, without making the model bigger.</p>
+    <div class="who mono">Niu Zhaoran (Benjamin) · BDSIS, The Hong Kong Polytechnic University</div>
+  </div>
+</header>
+
+<section>
+  <div class="label mono">01 / THE PROJECT</div>
+  <h2>Underwater photos are blurred, dark and low-contrast. Small objects get missed.</h2>
+  <p class="lead">Our idea is to place a small feature refiner in front of a standard detector, which stays unchanged. The result: fewer missed objects, at the same model size.</p>
+  <div class="compare">
+    <figure>
+      <svg viewBox="0 0 520 300"><defs><filter id="m"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4c5a"/><stop offset="1" stop-color="#0c2833"/></linearGradient></defs>
+        <rect width="520" height="300" fill="url(#w2)"/>
+        <g filter="url(#m)" opacity=".7"><path d="M120 200 l10 25 26 1 -20 16 7 25 -23 -14 -21 14 7 -25 -20 -16 26 -1z" fill="#b8704f"/><circle cx="300" cy="225" r="18" fill="#3a2648"/><ellipse cx="420" cy="180" rx="32" ry="9" fill="#3b4a2c"/><circle cx="220" cy="120" r="7" fill="#c9a878"/></g>
+        <g fill="none" stroke-width="2" font-size="12"><rect x="90" y="185" width="68" height="78" stroke="#3fd1c7"/><text x="90" y="179" fill="#3fd1c7">starfish</text>
+        <rect x="380" y="160" width="80" height="40" stroke="#ff7a59" stroke-dasharray="5 5"/><text x="380" y="154" fill="#ff7a59">missed</text>
+        <rect x="276" y="200" width="48" height="50" stroke="#ff7a59" stroke-dasharray="5 5"/><text x="276" y="194" fill="#ff7a59">missed</text>
+        <rect x="205" y="105" width="30" height="30" stroke="#ff7a59" stroke-dasharray="5 5"/><text x="205" y="99" fill="#ff7a59">missed</text></g></svg>
+      <figcaption><b>Standard detector</b><span class="mono">1 of 4 found</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 520 300"><rect width="520" height="300" fill="url(#w2)"/>
+        <g filter="url(#m)" opacity=".7"><path d="M120 200 l10 25 26 1 -20 16 7 25 -23 -14 -21 14 7 -25 -20 -16 26 -1z" fill="#b8704f"/><circle cx="300" cy="225" r="18" fill="#3a2648"/><ellipse cx="420" cy="180" rx="32" ry="9" fill="#3b4a2c"/><circle cx="220" cy="120" r="7" fill="#c9a878"/></g>
+        <g fill="none" stroke-width="2" stroke="#3fd1c7" font-size="12"><rect x="90" y="185" width="68" height="78"/><text x="90" y="179" fill="#3fd1c7" stroke="none">starfish</text>
+        <rect x="380" y="160" width="80" height="40"/><text x="380" y="154" fill="#3fd1c7" stroke="none">holothurian</text>
+        <rect x="276" y="200" width="48" height="50"/><text x="276" y="194" fill="#3fd1c7" stroke="none">echinus</text>
+        <rect x="205" y="105" width="30" height="30"/><text x="205" y="99" fill="#3fd1c7" stroke="none">scallop</text></g></svg>
+      <figcaption><b>+ feature refiner</b><span class="mono">same model size</span></figcaption>
+    </figure>
+  </div>
+  <p class="note mono">Illustration of the idea, not an actual result.</p>
+  <div class="pipe">
+    <div><b>Underwater image</b><span>blurred · dark · low contrast</span></div>
+    <div class="ours"><b>Feature refiner</b><span>our contribution</span></div>
+    <div><b>Standard detector</b><span>unchanged</span></div>
+    <div><b>Fewer missed objects</b><span>same model size</span></div>
+  </div>
 </section>
 
-<main>
-  <div class="card">
-    <h2>The project in one picture</h2>
-    <ul class="dots">
-      <li>Underwater photos are blurred and low-contrast.</li>
-      <li>Small objects are easy for the detector to miss.</li>
-      <li>Our idea: a small feature refiner.</li>
-      <li>Result: fewer missed objects, no bigger model.</li>
-    </ul>
-    <div class="flow">
-      <div class="step"><b>Underwater image</b><small>blurred · dark · low contrast</small></div>
-      <div class="arrow">→</div>
-      <div class="step us"><b>Feature refiner</b><small>our contribution</small></div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Standard detector</b><small>unchanged</small></div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Fewer missed objects</b><small>same model size</small></div>
-    </div>
+<div class="band"><section>
+  <div class="label mono">02 / WHAT THIS TAKES TO RUN</div>
+  <h2>The real workload is repeating experiments, not one big calculation.</h2>
+  <div class="big">
+    <div><b>24</b><span>epochs in one full training run</span></div>
+    <div><b>40–60</b><span>full training runs planned over two years</span></div>
+    <div><b>2–4</b><span>GPU cards in parallel during experiment campaigns</span></div>
+  </div>
+  <p class="lead" style="margin-top:36px">One run takes several hours of GPU time.</p>
+  <table>
+    <tr><td>GPU memory</td><td>One card with 16–32 GB</td></tr>
+    <tr><td>Storage</td><td>300–500 GB (checkpoints dominate)</td></tr>
+    <tr><td>Parallel runs</td><td>2–4 cards during experiment campaigns</td></tr>
+    <tr><td>Job length</td><td>12–24 hours per training run</td></tr>
+    <tr><td>Software</td><td>Ability to install our own environment</td></tr>
+  </table>
+</section></div>
+
+<section>
+  <div class="label mono">03 / THE STUDENT HPC PLATFORM</div>
+  <h2>The GPU is sufficient. The surrounding resources are not.</h2>
+  <div class="two">
+    <div class="ok"><h3 class="mono">GOOD FIT</h3><ul>
+      <li>RTX 5090 GPU with 32 GB memory</li><li>Free of charge for all students</li><li>Slurm, Jupyter and TensorBoard ready</li><li>Jobs of up to 24–120 hours</li><li>Over 700 CPU cores for data preparation</li></ul></div>
+    <div class="no"><h3 class="mono">SHORT OF THE NEED</h3><ul>
+      <li>70 GB disk quota</li><li>One GPU job at a time</li><li>6 CPU cores per job</li><li>Only 4 × RTX 5090 for the whole university</li><li>Queue time is never guaranteed</li></ul></div>
   </div>
 
-  <div class="card">
-    <h2>What this takes to run</h2>
-    <div class="nums">
-      <div class="num"><b>24</b>epochs in one full training run</div>
-      <div class="num"><b>40–60</b>full training runs planned over two years</div>
-      <div class="num"><b>2–4</b>GPU cards in parallel during experiment campaigns</div>
-    </div>
-    <p class="note">One run takes several hours of GPU time. The real workload is repeating experiments, not one big calculation.</p>
+  <div class="bars">
+    <svg viewBox="0 0 1000 250" role="img" aria-label="Storage available versus storage needed">
+      <g font-size="14">
+        <text x="0" y="20" fill="#9fb8c2">STORAGE, GB</text>
+        <g fill="#6f8b96" font-size="12"><text x="200" y="238">0</text><text x="340" y="238">100</text><text x="480" y="238">200</text><text x="620" y="238">300</text><text x="760" y="238">400</text><text x="900" y="238">500</text></g>
+        <g stroke="#1d4a5e"><line x1="200" x2="200" y1="36" y2="222"/><line x1="340" x2="340" y1="36" y2="222"/><line x1="480" x2="480" y1="36" y2="222"/><line x1="620" x2="620" y1="36" y2="222"/><line x1="760" x2="760" y1="36" y2="222"/><line x1="900" x2="900" y1="36" y2="222"/></g>
+        <text x="0" y="66" fill="#eaf6f8">Available today</text><rect x="200" y="50" width="98" height="24" fill="#ff7a59"/><text x="306" y="67" fill="#ff7a59">70</text>
+        <text x="0" y="110" fill="#eaf6f8">Checkpoints alone</text><rect x="200" y="94" width="126" height="24" fill="#3fd1c7"/><rect x="326" y="94" width="126" height="24" fill="#3fd1c7" opacity=".35"/><text x="460" y="111" fill="#3fd1c7">90–180</text>
+        <text x="0" y="154" fill="#eaf6f8">Whole project</text><rect x="200" y="138" width="224" height="24" fill="#3fd1c7"/><rect x="424" y="138" width="224" height="24" fill="#3fd1c7" opacity=".35"/><text x="656" y="155" fill="#3fd1c7">160–320</text>
+        <text x="0" y="198" fill="#eaf6f8">Requested (with margin)</text><rect x="200" y="182" width="700" height="24" fill="#f2c86b"/><text x="890" y="199" fill="#1a1405" text-anchor="end">500</text>
+      </g>
+    </svg>
   </div>
-
-  <div class="card">
-    <h2>What our work needs</h2>
+  <details><summary class="mono">Where the storage goes ↓</summary>
     <table>
-      <tr><th>Resource</th><th>What we need</th></tr>
-      <tr><td>GPU memory</td><td>One card with 16–32 GB</td></tr>
-      <tr><td>Storage</td><td>300–500 GB (checkpoints dominate)</td></tr>
-      <tr><td>Parallel runs</td><td>2–4 cards during experiment campaigns</td></tr>
-      <tr><td>Job length</td><td>12–24 hours per training run</td></tr>
-      <tr><td>Software</td><td>Ability to install our own environment</td></tr>
+      <tr><td>URPC2020 + DFUI datasets</td><td>3.4 GB · measured, 17,111 files</td></tr>
+      <tr><td>Cityscapes + Foggy + Rainy</td><td>~18 GB · for the fog and rain experiments</td></tr>
+      <tr><td>Future datasets (RUOD, Brackish, etc.)</td><td>20–50 GB · generalisation experiments, likely needed</td></tr>
+      <tr><td>Software environment + code</td><td>10–15 GB · PyTorch, MMCV, MMDetection</td></tr>
+      <tr><td>Two official pre-trained models</td><td>~0.6 GB</td></tr>
+      <tr><td>Checkpoints (the largest part)</td><td>90–180 GB</td></tr>
+      <tr><td>Logs, results, transmission maps, data subsets</td><td>20–50 GB</td></tr>
+      <tr><td>Temporary space for unpacking Cityscapes</td><td>~11 GB · can be deleted afterwards</td></tr>
+      <tr><td>ONNX / TensorRT export</td><td>3–5 GB · deployment testing</td></tr>
+      <tr><td>Final models + result backups</td><td>20–50 GB</td></tr>
+      <tr><td><b>Total</b></td><td><b>~160–320 GB</b> · 500 GB = working set + 1.5–2× margin</td></tr>
     </table>
-  </div>
+  </details>
 
-  <div class="card">
-    <h2>Where the storage goes</h2>
-    <table>
-      <tr><th>Item</th><th>Size</th><th>Notes</th></tr>
-      <tr><td>URPC2020 + DFUI datasets</td><td>3.4 GB</td><td>Measured (17,111 files)</td></tr>
-      <tr><td>Cityscapes + Foggy + Rainy</td><td>~18 GB</td><td>For the fog and rain experiments (images, labels, synthetic images)</td></tr>
-      <tr><td>Future datasets (RUOD, Brackish, etc.)</td><td>20–50 GB</td><td>Generalisation experiments; optional but likely</td></tr>
-      <tr><td>Software environment + code</td><td>10–15 GB</td><td>PyTorch, MMCV, MMDetection, Python</td></tr>
-      <tr><td>Two official pre-trained models</td><td>~0.6 GB</td><td>Starting points for training</td></tr>
-      <tr><td><b>Checkpoints (the largest part)</b></td><td><b>90–180 GB</b></td><td>Saved model states from each training run</td></tr>
-      <tr><td>Logs, results, intermediate maps, data subsets</td><td>20–50 GB</td><td></td></tr>
-      <tr><td>Temporary space for unpacking Cityscapes</td><td>~11 GB</td><td>Can be deleted after unpacking</td></tr>
-      <tr><td>ONNX / TensorRT export</td><td>3–5 GB</td><td>Deployment testing stage</td></tr>
-      <tr><td>Final models + result backups</td><td>20–50 GB</td><td></td></tr>
-      <tr class="total"><td>Total</td><td>~160–320 GB</td><td>500 GB = working set + 1.5–2× margin</td></tr>
-    </table>
-  </div>
+  <div class="gpus"><div class="gpu"></div><div class="gpu"></div><div class="gpu"></div><div class="gpu"></div><span class="mono" style="color:#ff7a59;margin-left:12px;font-size:14px">= every student GPU at PolyU</span></div>
 
-  <div class="card">
-    <h2>What the Student HPC platform offers</h2>
-    <div class="cols">
-      <div class="good"><h3>Good fit</h3>
-        <ul class="dots">
-          <li>RTX 5090 GPU with 32 GB memory</li>
-          <li>Free of charge for all students</li>
-          <li>Slurm, Jupyter and TensorBoard ready</li>
-          <li>Jobs of up to 24–120 hours</li>
-          <li>Over 700 CPU cores for data preparation</li>
-        </ul></div>
-      <div class="short"><h3>Short of the need</h3>
-        <ul class="dots">
-          <li>70 GB disk quota</li>
-          <li>One GPU job at a time</li>
-          <li>6 CPU cores per job</li>
-          <li>Only 4 × RTX 5090 for the whole university</li>
-          <li>Queue time is never guaranteed</li>
-        </ul></div>
-    </div>
-  </div>
+  <ol class="why">
+    <li><div><b>Storage</b><span>70 GB available. Checkpoints alone need 90–120 GB.</span></div></li>
+    <li><div><b>Parallel work</b><span>One job at a time. Campaigns need 2–4 cards, and even a 2-card job gets only 6 CPU cores.</span></div></li>
+    <li><div><b>Predictability</b><span>4 × RTX 5090 for the whole university. Queue times before a deadline are unknown.</span></div></li>
+  </ol>
+  <p class="punch">The GPU is sufficient. <em>The surrounding resources are not.</em></p>
+  <p style="color:#9fb8c2">Also: using the newest GPU requires adapting our code first, which takes about 3–4 weeks.</p>
+</section>
 
-  <div class="card">
-    <h2>Why it is still not enough</h2>
-    <ol class="reasons">
-      <li><b>Storage.</b> 70 GB available. Checkpoints alone need 90–120 GB.</li>
-      <li><b>Parallel work.</b> One job at a time. Campaigns need 2–4 cards, and even a 2-card job gets only 6 CPU cores.</li>
-      <li><b>Predictability.</b> 4 × RTX 5090 for the whole university. Queue times before a deadline are unknown.</li>
-    </ol>
-    <p class="punch">The GPU is sufficient. The surrounding resources are not.</p>
-    <p class="note">Also: using the newest GPU requires adapting our code first, which takes about 3–4 weeks.</p>
-  </div>
-
-  <div class="card ask">
-    <h2>What we are asking for</h2>
-    <ol class="reasons">
-      <li><b>500 GB of storage.</b> Enough for datasets, environments and checkpoint history.</li>
-      <li><b>A 2-card window for 2–4 weeks.</b> During the 2027 experiment campaign, when runs are compared side by side.</li>
-      <li><b>A small buffer budget (optional).</b> Short-term cloud or departmental GPU time for deadline weeks.</li>
-    </ol>
-    <p style="margin-top:16px;color:#cfeef6">If none of this is possible, the project can still be completed, but roughly one to two months slower.</p>
-  </div>
-</main>
-<footer>URIS Project · Computing Support Brief · Niu Zhaoran (Benjamin), BDSIS, PolyU</footer>
+<div class="ask"><section>
+  <div class="label mono">04 / WHAT WE ARE ASKING FOR</div>
+  <h2>Three things.</h2>
+  <ol class="why">
+    <li><div><b>500 GB of storage</b><span>Enough for datasets, environments and checkpoint history.</span></div></li>
+    <li><div><b>A 2-card window for 2–4 weeks</b><span>During the 2027 experiment campaign, when runs are compared side by side.</span></div></li>
+    <li><div><b>A small buffer budget (optional)</b><span>Short-term cloud or departmental GPU time for deadline weeks.</span></div></li>
+  </ol>
+  <p class="fine">If none of this is possible, the project can still be completed, but roughly one to two months slower.</p>
+</section></div>
+<footer class="mono">URIS project · computing support brief · Niu Zhaoran (Benjamin), BDSIS, PolyU</footer>
 </body>
 </html>
